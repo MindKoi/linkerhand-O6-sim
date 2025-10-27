@@ -1,0 +1,145 @@
+<mujoco model="linkerhand_O6_left">
+  <compiler angle="radian" meshdir="./meshes/"/>
+  
+    <!-- 可选：设置默认参数，简化geom定义 -->
+    <!-- 修改所有的关节阻尼系数damping="0.1"为damping="1." -->
+  <default>
+    <geom type="mesh" contype="1" conaffinity="1" density="1000" rgba="0.7 0.7 0.7 1" solimp="0.9 0.95 0.001" solref="0.02 1"/>
+    <joint armature="0.01" damping="0.1" frictionloss="0.1"/>
+  </default>
+
+  <option>
+    <flag constraint="enable" gravity="disable"/>
+  </option>
+
+  <asset>
+    <mesh name="hand_base_link" content_type="model/stl" file="hand_base_link.STL"/>
+    <mesh name="thumb_metacarpals_base2" content_type="model/stl" file="thumb_metacarpals_base2.STL"/>
+    <mesh name="thumb_metacarpals" content_type="model/stl" file="thumb_metacarpals.STL"/>
+    <mesh name="thumb_distal" content_type="model/stl" file="thumb_distal.STL"/>
+    <mesh name="index_proximal" content_type="model/stl" file="index_proximal.STL"/>
+    <mesh name="index_distal" content_type="model/stl" file="index_distal.STL"/>
+    <mesh name="middle_proximal" content_type="model/stl" file="middle_proximal.STL"/>
+    <mesh name="middle_distal" content_type="model/stl" file="middle_distal.STL"/>
+    <mesh name="ring_proximal" content_type="model/stl" file="ring_proximal.STL"/>
+    <mesh name="ring_distal" content_type="model/stl" file="ring_distal.STL"/>
+    <mesh name="pinky_proximal" content_type="model/stl" file="pinky_proximal.STL"/>
+    <mesh name="pinky_distal" content_type="model/stl" file="pinky_distal.STL"/>
+  </asset>
+  <worldbody>
+    <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="hand_base_link"/>
+    <body name="thumb_metacarpals_base2" pos="0.011508 -0.022975 0.032794">
+      <inertial pos="0.00162801 -0.0027668 -0.00184234" quat="0.95557 0.0704946 0.0577435 -0.280324" mass="0.00138588" diaginertia="5.55452e-08 4.61537e-08 2.80475e-08"/>
+      <joint name="thumb_cmc_yaw" pos="0 0 0" axis="0 0 1" range="0 1.5" actuatorfrcrange="0 1000" damping="0.1"/>
+      <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="thumb_metacarpals_base2"/>
+      <body name="thumb_metacarpals" pos="0.0061649 -0.010678 -0.004891" quat="0.4192 0.472029 -0.272524 0.726079">
+        <inertial pos="4.24816e-05 1.74184e-05 0.0228342" quat="0.687381 0.164586 0.164979 0.687896" mass="0.0123382" diaginertia="1.76758e-06 1.16101e-06 8.78263e-07"/>
+        <joint name="thumb_cmc_pitch" pos="0 0 0" axis="0 1 0" range="0 0.52" actuatorfrcrange="0 1000" damping="0.1"/>
+        <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="thumb_metacarpals"/>
+        <body name="thumb_distal" pos="0.0037776 0 0.045368">
+          <inertial pos="-0.00413726 -5.90705e-08 0.0230114" quat="0.999396 -5.35438e-07 0.0347488 -7.14454e-05" mass="0.00763333" diaginertia="1.31076e-06 1.22489e-06 2.72262e-07"/>
+          <joint name="thumb_ip" pos="0 0 0" axis="0 1 0" range="0 0.96" actuatorfrcrange="0 1000" damping="0.1"/>
+          <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="thumb_distal"/>
+          <body name="thumb_tip" pos="-0.002 0 0.044"/>
+        </body>
+      </body>
+    </body>
+    <body name="index_proximal" pos="0.0024758 -0.02419 0.098779" quat="0.999657 0.026177 0 0">
+      <inertial pos="-0.00208657 2.53839e-06 0.0172735" quat="0.993743 -0.000676577 0.111224 -0.0101332" mass="0.00253175" diaginertia="2.75761e-07 2.72913e-07 7.58306e-08"/>
+      <joint name="index_mcp_pitch" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="0 1000" damping="1"/>
+      <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="index_proximal"/>
+      <body name="index_distal" pos="-0.0052516 0 0.036625">
+        <inertial pos="0.00658987 5.13856e-06 0.0194394" quat="0.977123 0.000534679 -0.212635 -0.00404542" mass="0.00376951" diaginertia="3.74591e-07 3.65328e-07 7.20447e-08"/>
+        <joint name="index_dip" pos="0 0 0" axis="0 1 0" range="0 1.4" actuatorfrcrange="0 1000" damping="0.1"/>
+        <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="index_distal"/>
+        <body name="index_tip" pos="0.016 0 0.035"/>
+      </body>
+    </body>
+    <body name="middle_proximal" pos="0.00052576 -0.00634 0.1027">
+      <inertial pos="-0.00208661 2.56918e-06 0.0172735" mass="0.00253177" fullinertia="2.65989683690695E-07 2.72915006047006E-07 8.56020467202518E-08 -3.58343951791586E-11 4.31048601085216E-08 1.75718024412593E-10"/>
+      <joint name="middle_mcp_pitch" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="0 1000" damping="0.1"/>
+      <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="middle_proximal"/>
+      <body name="middle_distal" pos="-0.0052516 0 0.036625">
+        <inertial pos="0.00658987 5.10863e-06 0.0194393" mass="0.00376953" fullinertia="3.221153658306E-07 3.65130723083104E-07 1.24256787913797E-07 1.02639617308432E-11 -1.14363547272711E-07 -1.96904618797577E-10"/>
+        <joint name="middle_dip" pos="0 0 0" axis="0 1 0" range="0 1.4" actuatorfrcrange="0 1000" damping="0.1"/>
+        <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="middle_distal"/>
+        <body name="middle_tip" pos="0.016 0 0.035"/>
+      </body>
+    </body>
+    <body name="ring_proximal" pos="0.0010258 0.011135 0.098767" quat="0.999657 -0.026177 0 0">
+      <inertial pos="-0.00208668 2.63e-06 0.0172735" mass="0.00253182" fullinertia="2.6598913795678E-07 2.72914417061517E-07 8.56012458677515E-08 -3.62757108675266E-11 4.31050611555507E-08 1.75554984053478E-10"/>
+      <joint name="ring_mcp_pitch" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="0 1000" damping="0.1"/>
+      <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="ring_proximal"/>
+      <body name="ring_distal" pos="-0.0052516 0 0.036625">
+        <inertial pos="0.00658987 5.05884e-06 0.0194394" mass="0.0037695" fullinertia="3.22112632437858E-07 3.65128262095686E-07 1.24256284608064E-07 1.01848408913558E-11 -1.1436348915342E-07 -1.96145632992445E-10"/>
+        <joint name="ring_dip" pos="0 0 0" axis="0 1 0" range="0 1.4" actuatorfrcrange="0 1000" damping="0.1"/>
+        <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="ring_distal"/>
+        <body name="ring_tip" pos="0.016 0 0.035"/>
+      </body>
+    </body>
+    <body name="pinky_proximal" pos="0.0024758 0.028372 0.092741" quat="0.999048 -0.0436192 0 0">
+      <inertial pos="-0.00208674 2.68062e-06 0.0172735" quat="0.993742 -0.000698628 0.111223 -0.0103096" mass="0.00253186" diaginertia="2.75762e-07 2.72915e-07 7.58331e-08"/>
+      <joint name="pinky_mcp_pitch" pos="0 0 0" axis="0 1 0" range="0 1.57" actuatorfrcrange="0 1000" damping="0.1"/>
+      <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="pinky_proximal"/>
+      <body name="pinky_distal" pos="-0.0052516 0 0.036625">
+        <inertial pos="0.00658988 5.03088e-06 0.0194394" quat="0.977123 0.000523955 -0.212638 -0.00396572" mass="0.00376948" diaginertia="3.74588e-07 3.65325e-07 7.20434e-08"/>
+        <joint name="pinky_dip" pos="0 0 0" axis="0 1 0" range="0 1.4" actuatorfrcrange="0 1000" damping="0.1"/>
+        <geom type="mesh" contype="1" conaffinity="1" density="1." rgba="1 1 1 1" mesh="pinky_distal"/>
+        <body name="pinky_tip" pos="0.016 0 0.035"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <!-- 排除手掌与手指基座之间的碰撞 (修复零位穿透问题) -->
+    <exclude body1="world" body2="thumb_metacarpals_base2"/>
+    <exclude body1="world" body2="index_proximal"/>
+    <exclude body1="world" body2="middle_proximal"/>
+    <exclude body1="world" body2="ring_proximal"/>
+    <exclude body1="world" body2="pinky_proximal"/>
+    
+    <!-- 排除同一手指不同关节之间的碰撞 -->
+    <exclude body1="thumb_metacarpals_base2" body2="thumb_metacarpals"/>
+    <exclude body1="thumb_metacarpals" body2="thumb_distal"/>
+    <exclude body1="index_proximal" body2="index_distal"/>
+    <exclude body1="middle_proximal" body2="middle_distal"/>
+    <exclude body1="ring_proximal" body2="ring_distal"/>
+    <exclude body1="pinky_proximal" body2="pinky_distal"/>
+  </contact>
+
+  <equality>
+    <!-- 拇指约束 -->
+    <!-- 添加solref和solimp参数提高约束稳定性 -->
+    <!-- solref="0.01 1": 时间常数0.01s，阻尼比1.0 (临界阻尼) -->
+    <!-- solimp="0.95 0.99 0.001": 刚度0.95，阻尼0.99，最小刚度0.001 -->
+    <joint joint1="thumb_ip" joint2="thumb_cmc_pitch" polycoef="0 2.29 0 0" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    <!-- 食指约束 -->
+    <joint joint1="index_dip" joint2="index_mcp_pitch" polycoef="0 0.91 0 0" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    <!-- 中指约束 -->
+    <joint joint1="middle_dip" joint2="middle_mcp_pitch" polycoef="0 0.89 0 0" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    <!-- 无名指约束 -->
+    <joint joint1="ring_dip" joint2="ring_mcp_pitch" polycoef="0 0.89 0 0" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    <!-- 小指约束 -->
+    <joint joint1="pinky_dip" joint2="pinky_mcp_pitch" polycoef="0 0.89 0 0" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+  </equality>
+
+<!-- 主动关节才会添加执行器 -->
+<actuator>
+  <!-- 拇指执行器 - 降低kp避免与约束冲突 -->
+  <position name="act_thumb_cmc_yaw" joint="thumb_cmc_yaw" kp="200" kv="10" ctrlrange="0 1.5" forcelimited="true" forcerange="0 1000"/>
+  <position name="act_thumb_cmc_pitch" joint="thumb_cmc_pitch" kp="200" kv="10" ctrlrange="0 0.52" forcelimited="true" forcerange="0 1000"/>
+  
+  <!-- 食指执行器 -->
+  <position name="act_index_mcp_pitch" joint="index_mcp_pitch" kp="200" kv="10" ctrlrange="0 1.57" forcelimited="true" forcerange="0 1000"/>
+  
+  <!-- 中指执行器 -->
+  <position name="act_middle_mcp_pitch" joint="middle_mcp_pitch" kp="200" kv="10" ctrlrange="0 1.57" forcelimited="true" forcerange="0 1000"/>
+  
+  <!-- 无名指执行器 -->
+  <position name="act_ring_mcp_pitch" joint="ring_mcp_pitch" kp="200" kv="10" ctrlrange="0 1.57" forcelimited="true" forcerange="0 1000"/>
+  
+  <!-- 小指执行器 -->
+  <position name="act_pinky_mcp_pitch" joint="pinky_mcp_pitch" kp="200" kv="10" ctrlrange="0 1.57" forcelimited="true" forcerange="0 1000"/>
+</actuator>
+  
+</mujoco>

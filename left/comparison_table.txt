@@ -1,0 +1,29 @@
+=== 关节范围对比 ===
+关节名称                URDF upper    MJCF range上限    一致性
+thumb_cmc_yaw          1.3           1.3              ✓
+thumb_cmc_pitch        0.52          0.52             ✓
+thumb_ip               0.96          0.96             ✓
+index_mcp_pitch        1.57          1.57             ✓
+index_dip              1.4           1.4              ✓
+middle_mcp_pitch       1.57          1.57             ✓
+middle_dip             1.4           1.4              ✓
+ring_mcp_pitch         1.57          1.57             ✓
+ring_dip               1.4           1.4              ✓
+pinky_mcp_pitch        1.57          1.57             ✓
+pinky_dip              1.4           1.4              ✓
+
+=== Mimic约束对比 ===
+约束                      URDF multiplier    MJCF polycoef    一致性
+thumb_cmc_pitch→thumb_ip  2.29              2.29             ✓
+index_mcp_pitch→index_dip 0.91              0.91             ✓
+middle_mcp_pitch→middle_dip 0.89            0.89             ✓
+ring_mcp_pitch→ring_dip   0.89              0.89             ✓
+pinky_mcp_pitch→pinky_dip 0.89              0.89             ✓
+
+=== 指尖位置对比 ===
+指尖        URDF xyz              MJCF pos              一致性
+thumb_tip   -0.002 0 0.044       -0.002 0 0.044        ✓
+index_tip   0.016 0 0.035        0.016 0 0.035         ✓
+middle_tip  0.016 0 0.035        0.016 0 0.035         ✓
+ring_tip    0.016 0 0.035        0.016 0 0.035         ✓
+pinky_tip   0.016 0 0.035        0.016 0 0.035         ✓
